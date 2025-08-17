@@ -7,15 +7,19 @@ await reset(db, schema)
 await seed(db, schema).refine((faker) => {
   return {
     rooms: {
-      count: 20,
+      count: 5,
       columns: {
         name: faker.companyName(),
         description: faker.loremIpsum()
-      }
+      },
+    },
+    questions: {
+      count: 20
     }
   }
 })
 
 await sql.end()
 
+// biome-ignore lint/suspicious/noConsole: only used in dev
 console.log('Seeded')
